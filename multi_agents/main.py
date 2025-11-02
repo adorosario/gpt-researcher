@@ -28,7 +28,7 @@ def open_task():
 
     return task
 
-async def run_research_task(query, websocket=None, stream_output=None, tone=Tone.Objective, headers=None):
+async def run_research_task(query, websocket=None, stream_output=None, tone=Tone.Narrative, headers=None):
     task = open_task()
     task["query"] = query
 

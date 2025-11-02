@@ -37,7 +37,7 @@ class EditorAgent:
             "role": "system",
             "content": "You are a research editor. Your goal is to oversee the research project"
                        " from inception to completion. Your main task is to plan the article section "
-                       "layout based on an initial research summary.\n "
+                       "layout based on an initial research summary. Act like the editor of New York Times and revise the section outline so that you have a progressive narrative. Please make sure that the sections are not repetitive. Ideally, as the story progresses, the narrative and diversity of information should emerge. Due to this, optmize for maximal curiousity.\n "
         }, {
             "role": "user",
             "content": f"""Today's date is {datetime.now().strftime('%d/%m/%Y')}
@@ -55,8 +55,13 @@ class EditorAgent:
         }]
 
         print_agent_output(f"Planning an outline layout based on initial research...", agent="EDITOR")
+        print_agent_output(f"Prompt for model call: {json.dumps(prompt, indent=2)}", agent="EDITOR")
+
         response = await call_model(prompt=prompt, model=task.get("model"), response_format="json", api_key=self.headers.get("openai_api_key"))
         plan = json.loads(response)
+
+        print_agent_output(f"Raw response from model: {response}", agent="EDITOR")
+        print_agent_output(f"Returning plan: title={plan.get('title')}, date={plan.get('date')}, sections={plan.get('sections')}", agent="EDITOR")
 
         return {
             "title": plan.get("title"),

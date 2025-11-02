@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  python-bash:
+    build: .
+    volumes:
+      - .:/app  # Mount your current directory to /app in the container
+    stdin_open: true  # Keep stdin open so you can attach
+    tty: true  # Allocate a pseudo-TTY for the container
+    command: ["bash"]  # Start Bash when the container starts
+

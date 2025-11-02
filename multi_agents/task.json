@@ -1,18 +1,20 @@
 {
-  "query": "Is AI in a hype cycle?",
-  "max_sections": 3,
+  "query": "Write a comprehensive PhD thesis on the topic \"Patoleo: A Cultural and Culinary Exploration of Goan Heritage and Identity\". You are tasked with generating a diverse set of perspectives that will collaborate on creating a comprehensive Wikipedia-style article. The goal is to maximize curiosity and bring different perspectives to the research report. The perspectives should represent a range of thinkers, innovators, and experts with maximal curiosity, similar to figures like Einstein and Elon Musk.",
+  "max_sections": 5,
   "publish_formats": {
     "markdown": true,
     "pdf": true,
     "docx": true
   },
   "include_human_feedback": false,
-  "follow_guidelines": false,
+  "follow_guidelines": true,
   "model": "gpt-4o",
   "guidelines": [
-    "The report MUST be written in APA format",
-    "Each sub section MUST include supporting sources using hyperlinks. If none exist, erase the sub section or rewrite it to be a part of the previous section",
-    "The report MUST be written in spanish"
+    "Aim for a diverse group of personalities and backgrounds.",
+    "Represent various fields of expertise related to the topic.",
+    "Ensure a balance of theoretical and practical perspectives.",
+    "Include unconventional thinkers and innovators."
   ],
   "verbose": true
 }
+

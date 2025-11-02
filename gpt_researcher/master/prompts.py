@@ -29,11 +29,20 @@ def generate_search_queries_prompt(
         task = question
 
     return (
+        f'Imagine you are a curious researcher like Einstein, eager to explore all angles and uncover the truth. '
+        f'Write {max_iterations} unique and thought-provoking Google search queries to deeply investigate the following task: "{task}". '
+        f'Each query should be designed to explore a different perspective, challenge assumptions, or reveal hidden insights. '
+        f'Respond with a list of strings in this format: ["query 1", "query 2", "query 3"].\n'
+        f"The response should contain ONLY the list."
+    )
+
+    """
+    return (
         f'Write {max_iterations} google search queries to search online that form an objective opinion from the following task: "{task}"'
         f'You must respond with a list of strings in the following format: ["query 1", "query 2", "query 3"].\n'
         f"The response should contain ONLY the list."
     )
-
+    """
 
 def generate_report_prompt(
     question: str,
